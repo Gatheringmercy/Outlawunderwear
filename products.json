@@ -18642,32 +18642,6 @@
   "at_msrp": true
  },
  {
-  "sku": "N-99325",
-  "vendor_sku": "99325",
-  "name": "Male Power Sassy Lace Skirt Jock Navy L/XL",
-  "price": 17.9,
-  "msrp": 17.9,
-  "img": "https://cdn.shopify.com/s/files/1/0602/8132/3620/files/99325A.jpg?v=1782413635",
-  "cat": "Men's Underwear",
-  "vendor": "Nalpac",
-  "uk": false,
-  "uk_note": "",
-  "at_msrp": true
- },
- {
-  "sku": "N-99324",
-  "vendor_sku": "99324",
-  "name": "Male Power Sassy Lace Skirt Jock Navy S/M",
-  "price": 17.9,
-  "msrp": 17.9,
-  "img": "https://cdn.shopify.com/s/files/1/0602/8132/3620/files/99324A.jpg?v=1782413618",
-  "cat": "Men's Underwear",
-  "vendor": "Nalpac",
-  "uk": false,
-  "uk_note": "",
-  "at_msrp": true
- },
- {
   "sku": "N-99295",
   "vendor_sku": "99295",
   "name": "Male Power Eco Cozy Cutout Thong Black L/XL",
@@ -22952,19 +22926,6 @@
   "msrp": 15.9,
   "img": "https://cdn.shopify.com/s/files/1/0602/8132/3620/products/85702A.jpg?v=1692745119",
   "cat": "30% Off Lingerie Sale",
-  "vendor": "Nalpac",
-  "uk": false,
-  "uk_note": "",
-  "at_msrp": true
- },
- {
-  "sku": "N-85699",
-  "vendor_sku": "85699",
-  "name": "Male Power Sassy Lace Skirt Jock Black L/XL",
-  "price": 17.9,
-  "msrp": 17.9,
-  "img": "https://cdn.shopify.com/s/files/1/0602/8132/3620/products/85699A_63579e22-bd9d-4e59-ac41-e2ce456cf3f8.jpg?v=1692745109",
-  "cat": "Men's Underwear",
   "vendor": "Nalpac",
   "uk": false,
   "uk_note": "",

@@ -1,14 +1,14 @@
 {
  "meta": {
   "store": "Outlaw Underwear",
-  "status": "drafts only \u2014 NOT live, NOT published (re-priced cost x2; +119 Alterego drafts 2026-12-01; 142 OUT-rule removals 2026-12-01: man-in-womens-clothes/degrading/homosexual/weird-pasties)",
+  "status": "drafts only \u2014 NOT live, NOT published (re-priced cost x2; +119 Alterego drafts 2026-12-01; 145 OUT-rule removals 2026-12-01: man-in-womens-clothes/degrading/homosexual/weird-pasties)",
   "source": "lingerie-pick-page-2026-11-29.html",
   "built": "2026-12-01",
   "pricing": "Nalpac: cost x 2, capped at MSRP (re-priced 2026-12-01 per Mercy); Alterego: 50% of RRP (no trade cost on file); shipping NOT included in price",
-  "count": 2049,
+  "count": 2046,
   "median_profit_nalpac": 11.88,
   "mean_profit_nalpac": 15.53,
-  "at_or_above_msrp_count": 1351,
+  "at_or_above_msrp_count": 1348,
   "msrp_cap_count": 49,
   "alterego_added_2026-12-01": 119,
   "alterego_total": 143
@@ -21526,36 +21526,6 @@
   },
   {
    "status": "draft",
-   "id": "N-99325",
-   "sku": "99325",
-   "vendor": "Nalpac",
-   "name": "Male Power Sassy Lace Skirt Jock Navy L/XL",
-   "category": "Men's Underwear",
-   "image_url": "https://cdn.shopify.com/s/files/1/0602/8132/3620/files/99325A.jpg?v=1782413635",
-   "cost": 8.95,
-   "msrp": 17.9,
-   "price": 17.9,
-   "pricing_rule": "cost2",
-   "profit": 8.95,
-   "at_or_above_msrp": true
-  },
-  {
-   "status": "draft",
-   "id": "N-99324",
-   "sku": "99324",
-   "vendor": "Nalpac",
-   "name": "Male Power Sassy Lace Skirt Jock Navy S/M",
-   "category": "Men's Underwear",
-   "image_url": "https://cdn.shopify.com/s/files/1/0602/8132/3620/files/99324A.jpg?v=1782413618",
-   "cost": 8.95,
-   "msrp": 17.9,
-   "price": 17.9,
-   "pricing_rule": "cost2",
-   "profit": 8.95,
-   "at_or_above_msrp": true
-  },
-  {
-   "status": "draft",
    "id": "N-99295",
    "sku": "99295",
    "vendor": "Nalpac",
@@ -26502,21 +26472,6 @@
    "price": 15.9,
    "pricing_rule": "cost2",
    "profit": 7.95,
-   "at_or_above_msrp": true
-  },
-  {
-   "status": "draft",
-   "id": "N-85699",
-   "sku": "85699",
-   "vendor": "Nalpac",
-   "name": "Male Power Sassy Lace Skirt Jock Black L/XL",
-   "category": "Men's Underwear",
-   "image_url": "https://cdn.shopify.com/s/files/1/0602/8132/3620/products/85699A_63579e22-bd9d-4e59-ac41-e2ce456cf3f8.jpg?v=1692745109",
-   "cost": 8.95,
-   "msrp": 17.9,
-   "price": 17.9,
-   "pricing_rule": "cost2",
-   "profit": 8.95,
    "at_or_above_msrp": true
   },
   {
