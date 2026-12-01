@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Outlaw Underwear — Fireside Holiday &amp; Rugged Romance</title>
+  <title>Outlaw Underwear — Lingerie, Bodysuits, Teddies &amp; More</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -81,23 +81,39 @@
       border: 1px solid #3f3f46;
       cursor: pointer;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 48px 20px; display: grid; gap: 64px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 48px 20px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .toolbar input, .toolbar select {
+      background: #18181b;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    .toolbar input { flex: 1 1 220px; }
+    .toolbar select { flex: 0 1 auto; }
+    .count-line { color: #a1a1aa; font-size: 0.88rem; margin-bottom: 24px; }
     .section-head { border-left: 4px solid #b91c1c; padding-left: 14px; margin-bottom: 24px; }
-    .section-head.gold { border-left-color: #f59e0b; }
-    .section-head.zinc { border-left-color: #71717a; }
     h2 { font-size: 1.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
     .section-head p { color: #a1a1aa; font-size: 0.92rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
     .card {
       background: #18181b;
       border: 1px solid rgba(146, 64, 14, 0.45);
       border-radius: 14px;
-      padding: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .tag {
       background: rgba(127, 29, 29, 0.65);
       color: #fcd34d;
@@ -108,12 +124,25 @@
       padding: 3px 10px;
       border-radius: 999px;
     }
-    .price { font-size: 1.2rem; font-weight: 800; color: #fbbf24; }
-    .art-box {
-      height: 150px;
+    .tag.uk { background: rgba(30, 58, 95, 0.65); border-color: rgba(59, 130, 246, 0.6); color: #bfdbfe; }
+    .price { font-size: 1.2rem; font-weight: 800; color: #fbbf24; white-space: nowrap; }
+    .msrp { font-size: 0.85rem; color: #a1a1aa; text-decoration: line-through; margin-left: 6px; white-space: nowrap; }
+    .prod-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(127, 29, 29, 0.55), #09090b 55%, rgba(146, 64, 14, 0.4));
       border: 1px solid #27272a;
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.55), #09090b 55%, rgba(146, 64, 14, 0.4));
+      margin-bottom: 14px;
+      display: block;
+    }
+    .no-img {
+      width: 100%;
+      height: 220px;
+      border-radius: 10px;
+      border: 1px solid #27272a;
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.55), #09090b 55%, rgba(146, 64, 14, 0.4));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -126,21 +155,9 @@
       color: #fde68a;
       font-size: 0.9rem;
     }
-    h3 { font-size: 1.1rem; margin-bottom: 6px; }
-    .desc { color: #a1a1aa; font-size: 0.88rem; margin-bottom: 16px; }
-    .size-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: #a1a1aa; margin-bottom: 8px; }
-    .size-link { background: none; border: none; color: #fbbf24; text-decoration: underline; cursor: pointer; font-size: 0.78rem; }
-    .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-    .size-btn {
-      padding: 8px 0;
-      border-radius: 6px;
-      border: 1px solid #3f3f46;
-      background: #27272a;
-      color: #e4e4e7;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .size-btn.active { background: #f59e0b; color: #09090b; border-color: #f59e0b; }
+    h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .desc { color: #a1a1aa; font-size: 0.85rem; margin-bottom: 16px; }
+    .uk-note { color: #bfdbfe; font-size: 0.8rem; margin-bottom: 12px; }
     .add-btn {
       width: 100%;
       padding: 12px;
@@ -153,7 +170,7 @@
       letter-spacing: 0.05em;
       cursor: pointer;
     }
-    .add-btn:disabled { background: #27272a; color: #fcd34d; opacity: 0.8; cursor: not-allowed; }
+    .load-more-wrap { text-align: center; margin-top: 32px; }
     footer {
       border-top: 1px solid #18181b;
       text-align: center;
@@ -234,10 +251,8 @@
       <div class="tagline">Rugged Romance &bull; Discreet Holiday Gifting</div>
     </div>
     <nav>
-      <a href="#holiday" class="active">Holiday Showcase</a>
-      <a href="#wella">Wella Lingerie</a>
-      <a href="#mens">Men&apos;s Outlaw Line</a>
-      <button type="button" class="size-link" onclick="openHelper()">Gift Size Helper</button>
+      <a href="#shop" class="active">Shop All</a>
+      <button type="button" class="size-link" style="background:none;border:none;color:#fbbf24;text-decoration:underline;cursor:pointer;font-size:0.9rem;font-weight:600;" onclick="openHelper()">Gift Size Helper</button>
     </nav>
     <button type="button" class="bag-btn" onclick="toggleBag(true)">
       Gift Bag (<span id="bag-count">0</span>)
@@ -245,42 +260,37 @@
   </header>
 
   <section class="hero">
-    <div class="pill">Christmas Cabin Collection &bull; Discreet Gift Packaging Included</div>
+    <div class="pill">Christmas Collection &bull; Discreet Gift Packaging Included</div>
     <h1>Fireside Heat. <span>Zero Guesswork.</span></h1>
     <p>
-      Upscale holiday lingerie and bold men&apos;s pieces curated for effortless gift-giving.
-      Plain, discreet shipping straight to your door with easy S, M, L, XL sizing.
+      Upscale lingerie, bodysuits, teddies and bold men&apos;s pieces curated for effortless gift-giving.
+      Plain, discreet shipping straight to your door.
     </p>
     <div class="cta-row">
-      <a href="#holiday" class="btn-gold">Shop Holiday Showcase</a>
+      <a href="#shop" class="btn-gold">Shop All <span id="hero-count"></span></a>
       <button type="button" class="btn-dark" onclick="openHelper()">Need Help Picking a Size?</button>
     </div>
   </section>
 
-  <main>
-    <section id="holiday">
-      <div class="section-head">
-        <h2>Holiday Fireside Showcase</h2>
-        <p>Limited seasonal velvet, satin, and holiday gift sets ready for Christmas morning.</p>
-      </div>
-      <div class="grid" id="holiday-grid"></div>
-    </section>
-
-    <section id="wella">
-      <div class="section-head gold">
-        <h2>Wella Lingerie Collection</h2>
-        <p>Signature lace, faux-leather, and velvet silhouettes with an unapologetic edge.</p>
-      </div>
-      <div class="grid" id="wella-grid"></div>
-    </section>
-
-    <section id="mens">
-      <div class="section-head zinc">
-        <h2>Men&apos;s Outlaw &amp; Holiday Line</h2>
-        <p>Rugged modal briefs, sheer trunks, and holiday gift sets — full inventory dropping next.</p>
-      </div>
-      <div class="grid" id="mens-grid"></div>
-    </section>
+  <main id="shop">
+    <div class="section-head">
+      <h2>Shop All Lingerie</h2>
+      <p>Lingerie, bodysuits, teddies, costumes, pasties and men&apos;s pieces — US and UK suppliers.</p>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search styles, brands, colors…" oninput="applyFilters()" />
+      <select id="cat-filter" onchange="applyFilters()"></select>
+      <select id="vendor-filter" onchange="applyFilters()">
+        <option value="">All suppliers</option>
+        <option value="Nalpac">Nalpac (US)</option>
+        <option value="Alterego (UK)">Alterego (UK)</option>
+      </select>
+    </div>
+    <div class="count-line" id="count-line">Loading…</div>
+    <div class="grid" id="product-grid"></div>
+    <div class="load-more-wrap">
+      <button type="button" class="btn-dark" id="load-more" onclick="loadMore()">Show more</button>
+    </div>
   </main>
 
   <footer>
@@ -302,7 +312,7 @@
           <span>Total</span>
           <span style="color:#fbbf24;" id="bag-total">$0</span>
         </div>
-        <button type="button" class="btn-gold" style="width:100%;" onclick="showCheckoutNotice()">
+        <button type="button" class="btn-gold" style="width:100%;" id="checkout-btn" onclick="checkoutCart()">
           Proceed to Discreet Checkout
         </button>
         <div id="checkout-notice" class="helper-note" style="display:none;"></div>
@@ -338,68 +348,81 @@
   </div>
 
   <script>
-    const catalog = [
-      { id: 'h1', cat: 'holiday', tag: 'Holiday Fireside', name: 'Crimson Velvet Fireside Bustier Set', price: 68, desc: 'Plush holiday velvet bustier with matching thong and garter straps for cozy nights in.', comingSoon: false },
-      { id: 'h2', cat: 'holiday', tag: 'Christmas Cabin', name: 'Champagne Satin Cabin Teddy', price: 64, desc: 'Luxe satin teddy with delicate trim designed for effortless holiday gifting.', comingSoon: false },
-      { id: 'h3', cat: 'holiday', tag: 'Holiday Drop', name: 'Midnight Lace & Faux-Fur Trim Robe Set', price: 78, desc: 'Soft holiday robe paired with matching lingerie for fireside mornings.', comingSoon: false },
-      { id: 'w1', cat: 'wella', tag: 'Wella Lingerie', name: 'Wella Noir Scalloped Lace Set', price: 58, desc: 'Bold black lace bralette and high-cut brief with outlaw edge.', comingSoon: false },
-      { id: 'w2', cat: 'wella', tag: 'Wella Lingerie', name: 'Wella Outlaw Vegan Leather Corset', price: 74, desc: 'Structured faux-leather corset silhouette with adjustable back lacing.', comingSoon: false },
-      { id: 'w3', cat: 'wella', tag: 'Wella Lingerie', name: 'Wella Burgundy Sheer Chemise', price: 54, desc: 'Flowing burgundy chemise with lace accents and matching string.', comingSoon: false },
-      { id: 'm1', cat: 'mens', tag: "Men's Outlaw", name: "Outlaw Men's Modal Gift Brief", price: 36, desc: 'Ultra-soft modal pouch brief with bold outlaw waistband.', comingSoon: false },
-      { id: 'm2', cat: 'mens', tag: "Men's Holiday", name: "Fireside Men's Holiday Trunk Set", price: 44, desc: 'Seasonal holiday trunk pack in S, M, L, XL — full stock dropping next.', comingSoon: true },
-      { id: 'm3', cat: 'mens', tag: "Men's Outlaw", name: "Outlaw Men's Sheer Mesh Boxer", price: 38, desc: 'Breathable dark mesh boxer cut for confident evening wear.', comingSoon: true }
-    ];
-
-    const sizes = ['S', 'M', 'L', 'XL'];
-    const selectedSize = {};
-    catalog.forEach(p => { selectedSize[p.id] = p.cat === 'mens' ? 'L' : 'M'; });
-
+    const PAGE_SIZE = 48;
+    let catalog = [];
+    let filtered = [];
+    let shown = 0;
     let bag = [];
 
-    function renderSection(cat, targetId) {
-      const container = document.getElementById(targetId);
-      container.innerHTML = catalog.filter(p => p.cat === cat).map(p => {
-        const current = selectedSize[p.id];
-        return `
-          <div class="card">
-            <div>
-              <div class="card-top">
-                <span class="tag">${p.tag}</span>
-                <span class="price">$${p.price}</span>
-              </div>
-              <div class="art-box">${p.name}</div>
-              <h3>${p.name}</h3>
-              <p class="desc">${p.desc}</p>
-            </div>
-            <div>
-              <div class="size-label">
-                <span>Select Size:</span>
-                <button type="button" class="size-link" onclick="openHelper()">Gift Size Guide</button>
-              </div>
-              <div class="sizes">
-                ${sizes.map(s => `<button type="button" class="size-btn ${current === s ? 'active' : ''}" onclick="pickSize('${p.id}','${s}','${cat}','${targetId}')">${s}</button>`).join('')}
-              </div>
-              ${p.comingSoon
-                ? `<button type="button" class="add-btn" disabled>Stocking Next — Holiday Drop</button>`
-                : `<button type="button" class="add-btn" onclick="addToBag('${p.id}')">Add to Gift Bag — $${p.price}</button>`
-              }
-            </div>
-          </div>
-        `;
-      }).join('');
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function money(n) { return '$' + Number(n).toFixed(2); }
+
+    function currentFilters() {
+      return {
+        q: (document.getElementById('search').value || '').trim().toLowerCase(),
+        cat: document.getElementById('cat-filter').value,
+        vendor: document.getElementById('vendor-filter').value
+      };
     }
 
-    function pickSize(id, s, cat, targetId) {
-      selectedSize[id] = s;
-      renderSection(cat, targetId);
+    function applyFilters() {
+      const f = currentFilters();
+      filtered = catalog.filter(function (p) {
+        if (f.cat && p.cat !== f.cat) return false;
+        if (f.vendor && p.vendor !== f.vendor) return false;
+        if (f.q) {
+          const hay = (p.name + ' ' + p.cat + ' ' + p.vendor).toLowerCase();
+          if (hay.indexOf(f.q) === -1) return false;
+        }
+        return true;
+      });
+      shown = 0;
+      renderGrid(true);
     }
 
-    function addToBag(id) {
-      const prod = catalog.find(p => p.id === id);
-      const sz = selectedSize[id];
-      const existing = bag.find(item => item.id === id && item.size === sz);
+    function cardHtml(p) {
+      const msrp = (p.msrp && p.msrp > p.price)
+        ? '<span class="msrp">' + money(p.msrp) + '</span>' : '';
+      const img = p.img
+        ? '<img class="prod-img" loading="lazy" src="' + esc(p.img) + '" alt="' + esc(p.name) + '" onerror="this.outerHTML=\'<div class=&quot;no-img&quot;>' + esc(p.name) + '</div>\';" />'
+        : '<div class="no-img">' + esc(p.name) + '</div>';
+      const ukBadge = p.uk ? '<span class="tag uk">UK — Ships from England</span>' : '<span class="tag">' + esc(p.cat) + '</span>';
+      const ukNote = p.uk && p.uk_note ? '<p class="uk-note">' + esc(p.uk_note) + '</p>' : '';
+      return '<div class="card">'
+        + '<div><div class="card-top">' + ukBadge
+        + '<span><span class="price">' + money(p.price) + '</span>' + msrp + '</span></div>'
+        + img
+        + '<h3>' + esc(p.name) + '</h3>'
+        + '<p class="desc">' + esc(p.cat) + ' &bull; ' + esc(p.vendor) + '</p>'
+        + ukNote + '</div>'
+        + '<div><button type="button" class="add-btn" onclick="addToBag(\'' + esc(p.sku) + '\')">Add to Gift Bag — ' + money(p.price) + '</button></div>'
+        + '</div>';
+    }
+
+    function renderGrid(reset) {
+      const grid = document.getElementById('product-grid');
+      if (reset) grid.innerHTML = '';
+      const next = filtered.slice(shown, shown + PAGE_SIZE);
+      grid.insertAdjacentHTML('beforeend', next.map(cardHtml).join(''));
+      shown += next.length;
+      document.getElementById('count-line').textContent =
+        'Showing ' + shown + ' of ' + filtered.length + ' pieces'
+        + (filtered.length !== catalog.length ? ' (filtered from ' + catalog.length + ' total)' : '');
+      document.getElementById('load-more').style.display = shown < filtered.length ? '' : 'none';
+    }
+
+    function loadMore() { renderGrid(false); }
+
+    function addToBag(sku) {
+      const prod = catalog.find(function (p) { return p.sku === sku; });
+      if (!prod) return;
+      const existing = bag.find(function (i) { return i.sku === sku; });
       if (existing) existing.qty += 1;
-      else bag.push({ id: prod.id, name: prod.name, price: prod.price, size: sz, qty: 1 });
+      else bag.push({ sku: prod.sku, name: prod.name, price: prod.price, qty: 1 });
       updateBag();
       toggleBag(true);
     }
@@ -410,62 +433,83 @@
     }
 
     function updateBag() {
-      const count = bag.reduce((sum, i) => sum + i.qty, 0);
-      const total = bag.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const count = bag.reduce(function (s, i) { return s + i.qty; }, 0);
+      const total = bag.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
       document.getElementById('bag-count').textContent = count;
-      document.getElementById('bag-total').textContent = '$' + total;
+      document.getElementById('bag-total').textContent = money(total);
       const itemsEl = document.getElementById('bag-items');
       const footerEl = document.getElementById('bag-footer');
       document.getElementById('checkout-notice').style.display = 'none';
-
       if (bag.length === 0) {
-        itemsEl.innerHTML = '<p style="color:#a1a1aa;font-size:0.9rem;">Your gift bag is empty. Pick a holiday piece or Wella Lingerie set to start.</p>';
+        itemsEl.innerHTML = '<p style="color:#a1a1aa;font-size:0.9rem;">Your gift bag is empty. Pick a piece to start.</p>';
         footerEl.style.display = 'none';
       } else {
-        itemsEl.innerHTML = bag.map((item, i) => `
-          <div class="bag-item">
-            <div>
-              <div style="font-weight:700;font-size:0.9rem;">${item.name}</div>
-              <div style="color:#fbbf24;font-size:0.78rem;">Size: ${item.size} &bull; Qty: ${item.qty}</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <strong>$${item.price * item.qty}</strong>
-              <button type="button" class="remove-btn" onclick="removeItem(${i})">Remove</button>
-            </div>
-          </div>
-        `).join('');
+        itemsEl.innerHTML = bag.map(function (item, i) {
+          return '<div class="bag-item"><div><div style="font-weight:700;font-size:0.9rem;">'
+            + esc(item.name) + '</div><div style="color:#fbbf24;font-size:0.78rem;">Qty: ' + item.qty
+            + '</div></div><div style="display:flex;align-items:center;gap:10px;"><strong>'
+            + money(item.price * item.qty)
+            + '</strong><button type="button" class="remove-btn" onclick="removeItem(' + i + ')">Remove</button></div></div>';
+        }).join('');
         footerEl.style.display = 'block';
       }
+    }
+
+    function checkoutCart() {
+      if (!bag.length) return;
+      const btn = document.getElementById('checkout-btn');
+      const note = document.getElementById('checkout-notice');
+      btn.disabled = true;
+      btn.textContent = 'Opening checkout…';
+      note.style.display = 'none';
+      const payload = { items: bag.map(function (i) { return { sku: i.sku, qty: i.qty }; }) };
+      fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.url) { window.location.href = d.url; return; }
+        note.textContent = 'Checkout is not available right now. ' + (d && d.error ? d.error : 'Please try again.');
+        note.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Proceed to Discreet Checkout';
+      }).catch(function () {
+        note.textContent = 'Checkout is not available right now. Please try again.';
+        note.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Proceed to Discreet Checkout';
+      });
     }
 
     function toggleBag(open) {
       document.getElementById('bag-backdrop').classList.toggle('open', open);
     }
-
     function openHelper() {
       document.getElementById('helper-backdrop').classList.add('open');
     }
-
     function closeHelper() {
       document.getElementById('helper-backdrop').classList.remove('open');
     }
-
     function setHelperText(msg) {
       const el = document.getElementById('helper-result');
       el.textContent = msg;
       el.style.display = 'block';
     }
 
-    function showCheckoutNotice() {
-      const el = document.getElementById('checkout-notice');
-      el.textContent = 'Storefront layout and gift bag are live! Next, connect Stripe Payment Links or Checkout to accept live payments.';
-      el.style.display = 'block';
-    }
-
-    renderSection('holiday', 'holiday-grid');
-    renderSection('wella', 'wella-grid');
-    renderSection('mens', 'mens-grid');
-    updateBag();
+    fetch('products.json').then(function (r) { return r.json(); }).then(function (data) {
+      catalog = Array.isArray(data) ? data : data.products || [];
+      document.getElementById('hero-count').textContent = '(' + catalog.length.toLocaleString() + ' pieces)';
+      const cats = {};
+      catalog.forEach(function (p) { cats[p.cat] = (cats[p.cat] || 0) + 1; });
+      const sel = document.getElementById('cat-filter');
+      sel.innerHTML = '<option value="">All categories</option>' + Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }).map(function (c) {
+        return '<option value="' + esc(c) + '">' + esc(c) + ' (' + cats[c] + ')</option>';
+      }).join('');
+      applyFilters();
+      updateBag();
+    }).catch(function () {
+      document.getElementById('count-line').textContent = 'Could not load the catalog. Please refresh the page.';
+    });
   </script>
 </body>
 </html>
