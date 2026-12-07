@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview — Outlaw Underwear Customer-Service Chat</title>
+<style>
+  body { margin: 0; background: #09090b; color: #e4e4e7;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+  h1 { color: #fbbf24; font-size: 1.6rem; }
+  p { color: #a1a1aa; line-height: 1.6; }
+  .note { background: #27272a; border: 1px solid #3f3f46; border-radius: 10px;
+    padding: 14px 16px; font-size: 0.9rem; }
+  .note strong { color: #fcd34d; }
+  code { color: #fcd34d; }
+</style>
+<link rel="stylesheet" href="chat-widget.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Preview: Outlaw Underwear chat</h1>
+  <p>This page shows the customer-service chat widget exactly as it will
+  appear on the store. Tap the gold <strong>Chat</strong> button at the
+  bottom right to try it.</p>
+  <div class="note">
+    <strong>Preview status:</strong> the widget talks to
+    <code>/api/chat</code>. Answers only work once the
+    <code>CEREBRAS_API_KEY</code> is set in the Vercel project settings —
+    until then the chat will say it is not configured. Nothing on this page
+    is live on the real store; this is a preview for review only.
+  </div>
+  <p>Try asking: “What sizes do you carry?”, “How discreet is shipping?”,
+  “How much is the Lust Fetish Medusa Teddy?”, “Can I return something?”,
+  or “Where is my order?”</p>
+</div>
+<script src="chat-widget.js" defer></script>
+</body>
+</html>
