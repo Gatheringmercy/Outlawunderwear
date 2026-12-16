@@ -114,8 +114,8 @@
       <select id="cat-filter" onchange="applyFilters()"></select>
       <select id="vendor-filter" onchange="applyFilters()">
         <option value="">All suppliers</option>
-        <option value="Nalpac">Nalpac (US)</option>
-        <option value="Alterego (UK)">Alterego (UK)</option>
+        <option value="Nalpac">Christmas Delivery Selection — United States</option>
+        <option value="Alterego (UK)">England — Longer International Delivery</option>
       </select>
     </div>
     <div class="count-line" id="count-line">Loading…</div>
@@ -247,8 +247,8 @@
       const img = p.img
         ? '<img class="prod-img" loading="lazy" src="' + esc(p.img) + '" alt="' + esc(p.name) + '" onerror="this.outerHTML=\'<div class=&quot;no-img&quot;>' + esc(p.name) + '</div>\';" />'
         : '<div class="no-img">' + esc(p.name) + '</div>';
-      const ukBadge = p.uk ? '<span class="tag uk">UK — Ships from England</span>' : '<span class="tag">' + esc(sectionOf(p)) + '</span>';
-      const ukNote = p.uk && p.uk_note ? '<p class="uk-note">' + esc(p.uk_note) + '</p>' : '';
+      const ukBadge = p.uk ? '<span class="tag uk">England — Longer International Delivery</span>' : '<span class="tag">Christmas Delivery Selection — Order Now</span>';
+      const ukNote = p.uk ? '<p class="uk-note">Ships from England. International delivery and customs times vary. No Christmas delivery promise.</p>' : '<p class="uk-note">United States supplier. Order now for Christmas; delivery by Christmas is not guaranteed.</p>';
       return '<div class="card">'
         + '<div><div class="card-top">' + ukBadge
         + '<span><span class="price">' + money(p.price) + '</span>' + msrp + '</span></div>'
