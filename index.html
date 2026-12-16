@@ -33,6 +33,10 @@
     .section-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 28px}
     .section-nav button{background:#111;color:#fff;border:1px solid #8f0f22;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
     .section-nav button.active,.section-nav button:hover{background:linear-gradient(135deg,#c01630,#6d0b1b)}
+    .gift-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 18px}
+    .gift-nav button{background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(245,242,238,.8);border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
+    .gift-nav button.active,.gift-nav button:hover{background:linear-gradient(135deg,#c01630,#6d0b1b);border-color:#e23a52}
+    .gift-nav-label{align-self:center;color:#ff8296;font-style:italic;font-weight:700}
     .bedroom-section{grid-column:1/-1;min-height:260px;border-radius:20px;overflow:hidden;border:1px solid #8f0f22;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(92,10,22,.55)),url('hero-bedroom.jpg') center 42%/cover;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px;margin-top:18px}
     .bedroom-section h3{color:#fff;font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:.28em;text-transform:uppercase;margin-bottom:8px;text-shadow:0 0 18px rgba(210,31,60,.9),0 3px 24px #000}
     .bedroom-section p{color:#f5f2ee;max-width:560px;font-style:italic}
@@ -83,24 +87,38 @@
       <div class="tagline">Women’s and Men’s Intimate Apparel</div>
     </div>
     <nav>
-      <a href="#christmas-gifts" class="active">European Collection</a><a href="#shop">See All</a><a href="#sizing">Sizing Chart</a>
+      <a href="#christmas-gifts" class="active">Christmas Gifts for Her</a><a href="#shop" onclick="setGiftRecipient('him')">Gifts for Him</a><a href="#shop">See All</a><a href="#sizing">Sizing Chart</a>
     </nav>
     <button type="button" class="bag-btn" onclick="toggleBag(true)">
       Gift Bag (<span id="bag-count">0</span>)
     </button>
   </header>
 
-  <section class="hero" aria-label="Outlaw Underwear bedroom">
+  <section class="hero" aria-label="Christmas gifts for her">
+    <div class="pill">Christmas Gifts</div>
+    <h1>Christmas Gifts for <span>Her</span></h1>
+    <p>Pretty robes, long gowns and nightdresses she will actually love, shipped in plain packaging. Our prettiest picks come from England, so order now; delivery by Christmas is not promised. For a faster United States selection, choose Gifts for Him or See All below.</p>
+    <div class="gift-nav" aria-label="Shop Christmas gifts by budget">
+      <span class="gift-nav-label">Shop by budget:</span>
+      <button type="button" data-budget="under65" onclick="setGiftBudget('under65')">Under $65</button>
+      <button type="button" data-budget="65to85" onclick="setGiftBudget('65to85')">$65–$85</button>
+      <button type="button" data-budget="85plus" onclick="setGiftBudget('85plus')">$85+</button>
+    </div>
+    <div class="gift-nav" aria-label="Shop Christmas gifts by recipient">
+      <span class="gift-nav-label">Shop by recipient:</span>
+      <button type="button" data-recipient="her" onclick="setGiftRecipient('her')">Gifts for Her</button>
+      <button type="button" data-recipient="him" onclick="setGiftRecipient('him')">Gifts for Him</button>
+    </div>
     <div class="cta-row">
-      <a href="#christmas-gifts" class="btn-red">European Collection</a><a href="#shop" class="btn-dark" style="text-decoration:none">Full Catalog</a>
+      <a href="#christmas-gifts" class="btn-red">Robe &amp; Gown Gift Picks</a><a href="#shop" class="btn-dark" style="text-decoration:none">Full Catalog</a>
     </div>
   </section>
 
   <main id="shop">
-    <section id="christmas-gifts" aria-label="European Collection">
+    <section id="christmas-gifts" aria-label="Christmas gifts for her">
       <div class="section-head">
-        <h2>Pretty from England</h2>
-        <p>Our prettiest robes, long gowns and nightdresses from our England supplier, chosen first for how they look. They ship from England in plain packaging; international delivery and customs times vary, so delivery by Christmas is not promised.</p>
+        <h2>Christmas Gifts for Her</h2>
+        <p><strong>Robe &amp; Gown Gift Picks — Pretty from England.</strong> Our prettiest robes, long gowns and nightdresses from our England supplier, chosen first for how they look. They ship from England in plain packaging; international delivery and customs times vary, so delivery by Christmas is not promised.</p>
       </div>
       <div class="grid" id="featured-grid" style="margin-bottom:42px"></div>
     </section>
@@ -187,6 +205,8 @@
     let shown = 0;
     let bag = [];
     let activeSection = '';
+    let giftBudget = '';
+    let giftRecipient = '';
     const SECTIONS = [
       {name:'Robes & Sets', sign:'ROBES', copy:'Pretty robes and matching sets from England, laid across the bed for a beautiful gift.'},
       {name:'Teddies & Dresses', sign:'TEDDIES', copy:'Nightdresses and dresses from England, tasteful and covered.'},
@@ -208,7 +228,11 @@
       if(['boy short','boyshort','hipster'].some(x=>n.includes(x))) return 'Panties & Boyshorts';
       return 'Accessories';
     }
-    function setSection(name){activeSection=name;document.querySelectorAll('#section-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===name));applyFilters();document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+    function giftLabel(){const b={'under65':'Under $65','65to85':'$65–$85','85plus':'$85+'}[giftBudget];const r=giftRecipient==='her'?'Gifts for Her':giftRecipient==='him'?'Gifts for Him':'';return [r,b].filter(Boolean).join(' · ');}
+    function syncGiftButtons(){document.querySelectorAll('[data-budget]').forEach(b=>b.classList.toggle('active',b.dataset.budget===giftBudget));document.querySelectorAll('[data-recipient]').forEach(b=>b.classList.toggle('active',b.dataset.recipient===giftRecipient));}
+    function setGiftBudget(v){giftBudget=(giftBudget===v?'':v);syncGiftButtons();applyFilters();document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+    function setGiftRecipient(v){giftRecipient=(giftRecipient===v?'':v);if(giftRecipient==='him')activeSection="Men's Underwear";else if(giftRecipient==='her'&&activeSection==="Men's Underwear")activeSection='';document.querySelectorAll('#section-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===activeSection));syncGiftButtons();applyFilters();document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+    function setSection(name){if(!name){giftBudget='';giftRecipient='';syncGiftButtons();}activeSection=name;document.querySelectorAll('#section-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===name));applyFilters();document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
 
     function esc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -228,6 +252,11 @@
     function applyFilters() {
       const f = currentFilters();
       filtered = catalog.filter(function (p) {
+        if (giftRecipient === 'him' && sectionOf(p) !== "Men's Underwear") return false;
+        if (giftRecipient === 'her' && sectionOf(p) === "Men's Underwear") return false;
+        if (giftBudget === 'under65' && !(Number(p.price) < 65)) return false;
+        if (giftBudget === '65to85' && !(Number(p.price) >= 65 && Number(p.price) <= 85)) return false;
+        if (giftBudget === '85plus' && !(Number(p.price) > 85)) return false;
         if (activeSection && sectionOf(p) !== activeSection) return false;
         if (f.cat && p.cat !== f.cat) return false;
         if (f.vendor && p.vendor !== f.vendor) return false;
@@ -272,7 +301,7 @@
       });
       grid.innerHTML=html || '<p>No products match your search.</p>';
       shown=filtered.length;
-      document.getElementById('count-line').textContent=activeSection||'Full Catalog';
+      document.getElementById('count-line').textContent=[giftLabel(),activeSection].filter(Boolean).join(' · ')||'Full Catalog';
       document.getElementById('load-more').style.display='none';
     }
 
