@@ -34,7 +34,7 @@
     .section-nav button{background:#111;color:#fff;border:1px solid #8f0f22;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
     .section-nav button.active,.section-nav button:hover{background:linear-gradient(135deg,#c01630,#6d0b1b)}
     .bedroom-section{grid-column:1/-1;min-height:260px;border-radius:20px;overflow:hidden;border:1px solid #8f0f22;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(92,10,22,.55)),url('hero-bedroom.jpg') center 42%/cover;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px;margin-top:18px}
-    .bedroom-section h3{color:#fff;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:8px}
+    .bedroom-section h3{color:#fff;font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:.28em;text-transform:uppercase;margin-bottom:8px;text-shadow:0 0 18px rgba(210,31,60,.9),0 3px 24px #000}
     .bedroom-section p{color:#f5f2ee;max-width:560px;font-style:italic}
     .bedroom-section img{width:min(260px,38vw);height:220px;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.65);transform:rotate(-2deg)}
     @media(max-width:700px){.bedroom-section{flex-direction:column;text-align:center;padding:26px}.bedroom-section img{width:min(280px,82vw)}}
@@ -181,13 +181,13 @@
     let bag = [];
     let activeSection = '';
     const SECTIONS = [
-      {name:'Bras & Bustiers', copy:'Bras and bustiers laid out on the bed, ready to choose.'},
-      {name:'Panties & Boyshorts', copy:'Panties and boyshorts laid out on the bed in soft bedroom light.'},
-      {name:'Robes & Sets', copy:'Robes and matching sets laid across the bed for a beautiful gift.'},
-      {name:'Teddies & Dresses', copy:'Teddies and dresses laid out on the bed, tasteful and covered.'},
+      {name:'Bras & Bustiers', sign:'BRAS', copy:'Bras and bustiers laid out on the bed, ready to choose.'},
+      {name:'Panties & Boyshorts', sign:'PANTIES', copy:'Panties and boyshorts laid out on the bed in soft bedroom light.'},
+      {name:'Robes & Sets', sign:'ROBES', copy:'Robes and matching sets laid across the bed for a beautiful gift.'},
+      {name:'Teddies & Dresses', sign:'TEDDIES', copy:'Teddies and dresses laid out on the bed, tasteful and covered.'},
       {name:"Men's Underwear", copy:"Men's underwear laid out on the bed, comfortable everyday pieces."},
-      {name:'Hosiery & Socks', copy:'Hosiery and socks laid out on the bed to finish the look.'},
-      {name:'Accessories', copy:'Finishing touches laid out on the bed.'}
+      {name:'Hosiery & Socks', sign:'HOSIERY', copy:'Hosiery and socks laid out on the bed to finish the look.'},
+      {name:'Accessories', sign:'EXTRAS', copy:'Finishing touches laid out on the bed.'}
     ];
     function sectionOf(p){
       const n=(p.name||'').toLowerCase();
