@@ -3,65 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Outlaw Underwear — Tasteful 18+ Lingerie</title><meta name="description" content="Elegant, tasteful 18+ lingerie, bodysuits and teddies with discreet shipping."><meta property="og:title" content="Outlaw Underwear"><meta property="og:description" content="Confidence, discreet shipping, no explicit imagery.">
+  <title>Outlaw Underwear — Tasteful 18+ Lingerie</title><meta name="description" content="Elegant, tasteful 18+ lingerie, bodysuits and teddies for Christmas gifting, with discreet shipping."><meta property="og:title" content="Outlaw Underwear"><meta property="og:description" content="Confidence, discreet shipping, no explicit imagery.">
   <style>
-    /* Bedroom boudoir redesign 2026-12-16 per Mercy: cream, blush, gold, black — elegant and tasteful */
+    /* Deep-red Christmas boudoir redesign 2026-12-16 per Mercy: deep burgundy/red, cream, gold — sensual, elegant bedroom */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background:#faf3ec; color:#2b211d; font-family:Georgia,'Times New Roman',serif; line-height:1.55; }
-    header { position:sticky; top:0; z-index:20; background:rgba(250,243,236,.96); border-bottom:1px solid #d9b98a; padding:16px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 4px 24px rgba(138,75,87,.08); }
-    .brand { font-size:1.5rem; font-weight:700; letter-spacing:.14em; color:#1c1512; text-transform:uppercase; }
-    .brand::after { content:''; display:block; width:64px; height:2px; background:linear-gradient(90deg,#c9a227,#e8b4b8); margin-top:5px; }
-    .tagline { font-size:.82rem; color:#8a4b57; font-style:italic; margin-top:4px; }
+    body { background:#fbf1e4; color:#331016; font-family:Georgia,'Times New Roman',serif; line-height:1.55; }
+    header { position:sticky; top:0; z-index:20; background:linear-gradient(180deg,#4a0e18,#380812); border-bottom:2px solid #c9a227; padding:16px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 6px 28px rgba(46,5,13,.35); }
+    .brand { font-size:1.5rem; font-weight:700; letter-spacing:.14em; color:#f7e8c9; text-transform:uppercase; }
+    .brand::after { content:''; display:block; width:72px; height:2px; background:linear-gradient(90deg,#c9a227,#b91c2e,#e9c46a); margin-top:5px; }
+    .tagline { font-size:.82rem; color:#e8b4b8; font-style:italic; margin-top:4px; }
     nav { display:flex; gap:20px; align-items:center; font-size:.95rem; }
-    nav a { color:#2b211d; text-decoration:none; }
-    nav a:hover, nav a.active { color:#a87c2a; }
-    .bag-btn { background:#1c1512; color:#f3d9a4; border:1px solid #c9a227; padding:9px 18px; border-radius:999px; font-family:inherit; font-weight:700; cursor:pointer; }
-    .hero { text-align:center; padding:84px 20px 76px; background:radial-gradient(ellipse at 50% -10%,#f7dcc9 0%,#f3d7d3 38%,#eec9c6 58%,#faf3ec 100%); border-bottom:1px solid #d9b98a; }
-    .pill { display:inline-block; background:rgba(255,251,245,.75); border:1px solid #c9a227; color:#8a4b57; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:7px 16px; border-radius:999px; margin-bottom:20px; }
-    h1 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:600; margin-bottom:16px; color:#1c1512; }
-    h1 span { color:#8a4b57; font-style:italic; }
-    .hero p { max-width:640px; margin:0 auto 28px; color:#5c4a42; font-size:1.08rem; }
+    nav a { color:#fbf1e4; text-decoration:none; }
+    nav a:hover, nav a.active { color:#e9c46a; }
+    .bag-btn { background:linear-gradient(135deg,#e9c46a,#c9a227); color:#2e050d; border:1px solid #f3d9a4; padding:9px 18px; border-radius:999px; font-family:inherit; font-weight:700; cursor:pointer; }
+    .hero { text-align:center; padding:88px 20px 80px; color:#fbf1e4; background:radial-gradient(ellipse at 50% -10%,#a42334 0%,#7a1020 38%,#4a0e18 68%,#2e050d 100%); border-bottom:2px solid #c9a227; box-shadow:inset 0 -40px 80px rgba(0,0,0,.35); }
+    .pill { display:inline-block; background:rgba(46,5,13,.55); border:1px solid #c9a227; color:#f3d9a4; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:7px 16px; border-radius:999px; margin-bottom:20px; }
+    h1 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:600; margin-bottom:16px; color:#fff7e8; text-shadow:0 2px 24px rgba(0,0,0,.35); }
+    h1 span { color:#e9c46a; font-style:italic; }
+    .hero p { max-width:640px; margin:0 auto 28px; color:#f3dcc0; font-size:1.08rem; }
     .cta-row { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
-    .btn-gold { background:linear-gradient(135deg,#c9a227,#a87c2a); color:#fffaf0; font-family:inherit; font-weight:700; text-decoration:none; padding:13px 28px; border-radius:999px; border:none; cursor:pointer; box-shadow:0 6px 18px rgba(168,124,42,.3); }
-    .btn-dark { background:#fffaf5; color:#2b211d; font-family:inherit; font-weight:700; padding:13px 28px; border-radius:999px; border:1px solid #d9b98a; cursor:pointer; }
+    .btn-gold { background:linear-gradient(135deg,#e9c46a,#c9a227); color:#2e050d; font-family:inherit; font-weight:700; text-decoration:none; padding:13px 28px; border-radius:999px; border:none; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+    .btn-dark { background:#fffaf2; color:#4a0e18; font-family:inherit; font-weight:700; padding:13px 28px; border-radius:999px; border:1px solid #c9a227; cursor:pointer; }
+    .hero .btn-dark { background:transparent; color:#fbf1e4; border:1px solid #e9c46a; }
     main { max-width:1120px; margin:0 auto; padding:52px 20px; }
     .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px; }
-    .toolbar input,.toolbar select { background:#fffaf5; color:#2b211d; border:1px solid #d9b98a; border-radius:999px; padding:11px 16px; font-family:inherit; font-size:.95rem; }
+    .toolbar input,.toolbar select { background:#fffaf2; color:#331016; border:1px solid #d9b98a; border-radius:999px; padding:11px 16px; font-family:inherit; font-size:.95rem; }
+    .toolbar input:focus,.toolbar select:focus { outline:2px solid #7a1020; outline-offset:1px; }
     .toolbar input { flex:1 1 220px; }
-    .count-line { color:#8a6a63; font-size:.9rem; font-style:italic; margin-bottom:26px; }
+    .count-line { color:#7a4a4a; font-size:.9rem; font-style:italic; margin-bottom:26px; }
     .section-head { text-align:center; margin-bottom:28px; }
-    h2 { font-size:2rem; font-weight:600; letter-spacing:.06em; color:#1c1512; }
-    .section-head p { color:#8a4b57; font-style:italic; }
+    h2 { font-size:2rem; font-weight:600; letter-spacing:.06em; color:#4a0e18; }
+    .section-head p { color:#8f1d2c; font-style:italic; }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:24px; }
-    .card { background:#fffaf5; border:1px solid #ecdcc9; border-radius:18px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 8px 28px rgba(138,75,87,.09); }
+    .card { background:#fffaf2; border:1px solid #e6cfae; border-radius:18px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 8px 28px rgba(74,14,24,.12); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+    .card:hover { transform:translateY(-3px); border-color:#c9a227; box-shadow:0 14px 34px rgba(74,14,24,.2); }
     .card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; }
-    .tag { background:#f7e3e0; color:#8a4b57; border:1px solid #e8b4b8; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:3px 11px; border-radius:999px; }
+    .tag { background:#f9e2e0; color:#7a1020; border:1px solid #d98a94; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:3px 11px; border-radius:999px; }
     .tag.uk { background:#f3e5cf; border-color:#d9b98a; color:#7a5a1e; }
-    .price { font-size:1.2rem; font-weight:700; color:#a87c2a; white-space:nowrap; }
+    .price { font-size:1.2rem; font-weight:700; color:#7a1020; white-space:nowrap; }
     .msrp { font-size:.85rem; color:#a08b82; text-decoration:line-through; margin-left:6px; white-space:nowrap; }
-    .prod-img { width:100%; height:240px; object-fit:cover; border-radius:12px; border:1px solid #ecdcc9; background:linear-gradient(160deg,#f7dcc9,#f3d7d3 55%,#faf3ec); margin-bottom:14px; display:block; }
-    .no-img { width:100%; height:240px; border-radius:12px; border:1px solid #ecdcc9; background:linear-gradient(160deg,#f7dcc9,#f3d7d3 55%,#faf3ec); display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; margin-bottom:14px; font-style:italic; color:#8a4b57; }
-    h3 { font-size:1.05rem; font-weight:600; margin-bottom:6px; color:#1c1512; }
-    .desc { color:#8a6a63; font-size:.86rem; margin-bottom:16px; }
+    .prod-img { width:100%; height:240px; object-fit:cover; border-radius:12px; border:1px solid #e6cfae; background:linear-gradient(160deg,#7a1020,#4a0e18 55%,#fbf1e4); margin-bottom:14px; display:block; }
+    .no-img { width:100%; height:240px; border-radius:12px; border:1px solid #c9a227; background:linear-gradient(160deg,#8f1d2c,#4a0e18 60%,#2e050d); display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; margin-bottom:14px; font-style:italic; color:#f3d9a4; }
+    h3 { font-size:1.05rem; font-weight:600; margin-bottom:6px; color:#331016; }
+    .desc { color:#7a5a52; font-size:.86rem; margin-bottom:16px; }
     .uk-note { color:#7a5a1e; font-size:.8rem; margin-bottom:12px; }
-    .add-btn { width:100%; padding:12px; border-radius:999px; border:none; background:#1c1512; color:#f3d9a4; font-family:inherit; font-weight:700; letter-spacing:.05em; cursor:pointer; }
-    .add-btn:hover { background:#8a4b57; color:#fffaf5; }
+    .add-btn { width:100%; padding:12px; border-radius:999px; border:1px solid #c9a227; background:linear-gradient(135deg,#8f1d2c,#4a0e18); color:#f7e8c9; font-family:inherit; font-weight:700; letter-spacing:.05em; cursor:pointer; }
+    .add-btn:hover { background:linear-gradient(135deg,#b91c2e,#7a1020); color:#fff7e8; }
     .load-more-wrap { text-align:center; margin-top:34px; }
-    footer { border-top:1px solid #d9b98a; background:#f7e9dd; text-align:center; padding:38px 20px; color:#7a6a63; font-size:.86rem; }
-    .drawer-backdrop { position:fixed; inset:0; background:rgba(43,33,29,.55); display:none; justify-content:flex-end; z-index:50; }
+    footer { border-top:2px solid #c9a227; background:linear-gradient(180deg,#4a0e18,#2e050d); text-align:center; padding:38px 20px; color:#e8cfae; font-size:.86rem; }
+    .drawer-backdrop { position:fixed; inset:0; background:rgba(46,5,13,.65); display:none; justify-content:flex-end; z-index:50; }
     .drawer-backdrop.open { display:flex; }
-    .drawer { width:100%; max-width:400px; background:#fffaf5; height:100%; padding:24px; display:flex; flex-direction:column; justify-content:space-between; border-left:1px solid #d9b98a; }
-    .drawer-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #ecdcc9; padding-bottom:12px; }
-    .close-x { background:none; border:none; color:#8a6a63; font-size:1.5rem; cursor:pointer; }
-    .bag-item { background:#faf3ec; border:1px solid #ecdcc9; border-radius:12px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; }
-    .remove-btn { background:none; border:none; color:#8a4b57; cursor:pointer; font-size:.8rem; font-family:inherit; }
-    .modal-backdrop { position:fixed; inset:0; background:rgba(43,33,29,.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:60; }
+    .drawer { width:100%; max-width:400px; background:#fffaf2; height:100%; padding:24px; display:flex; flex-direction:column; justify-content:space-between; border-left:2px solid #c9a227; }
+    .drawer-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #e6cfae; padding-bottom:12px; }
+    .close-x { background:none; border:none; color:#7a1020; font-size:1.5rem; cursor:pointer; }
+    .bag-item { background:#fbf1e4; border:1px solid #e6cfae; border-radius:12px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; }
+    .remove-btn { background:none; border:none; color:#7a1020; cursor:pointer; font-size:.8rem; font-family:inherit; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(46,5,13,.65); display:none; align-items:center; justify-content:center; padding:16px; z-index:60; }
     .modal-backdrop.open { display:flex; }
-    .modal { background:#fffaf5; border:1px solid #d9b98a; border-radius:18px; max-width:440px; width:100%; padding:26px; box-shadow:0 18px 50px rgba(43,33,29,.25); }
+    .modal { background:#fffaf2; border:1px solid #c9a227; border-radius:18px; max-width:440px; width:100%; padding:26px; box-shadow:0 18px 50px rgba(46,5,13,.4); }
     .helper-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
-    .helper-btn { background:#faf3ec; border:1px solid #ecdcc9; color:#2b211d; padding:11px; border-radius:12px; text-align:left; cursor:pointer; font-family:inherit; font-size:.82rem; }
-    .helper-btn strong { display:block; color:#8a4b57; }
-    .helper-note { background:#f7e3e0; border:1px solid #e8b4b8; color:#5c3a42; padding:12px; border-radius:12px; font-size:.88rem; margin-top:10px; }
+    .helper-btn { background:#fbf1e4; border:1px solid #e6cfae; color:#331016; padding:11px; border-radius:12px; text-align:left; cursor:pointer; font-family:inherit; font-size:.82rem; }
+    .helper-btn strong { display:block; color:#7a1020; }
+    .helper-note { background:#f9e2e0; border:1px solid #d98a94; color:#4a0e18; padding:12px; border-radius:12px; font-size:.88rem; margin-top:10px; }
   </style>
 </head>
 <body>
@@ -72,7 +75,7 @@
     </div>
     <nav>
       <a href="#shop" class="active">Shop All</a>
-      <button type="button" class="size-link" style="background:none;border:none;color:#8a4b57;text-decoration:underline;cursor:pointer;font-size:0.9rem;font-weight:600;" onclick="openHelper()">Gift Size Helper</button>
+      <button type="button" class="size-link" style="background:none;border:none;color:#e9c46a;text-decoration:underline;cursor:pointer;font-size:0.9rem;font-weight:600;" onclick="openHelper()">Gift Size Helper</button>
     </nav>
     <button type="button" class="bag-btn" onclick="toggleBag(true)">
       Gift Bag (<span id="bag-count">0</span>)
@@ -80,10 +83,10 @@
   </header>
 
   <section class="hero">
-    <div class="pill">The Boudoir Collection &bull; Discreet Gift Packaging Included</div>
-    <h1>Soft Light. <span>Beautiful Pieces.</span></h1>
+    <div class="pill">The Christmas Boudoir Collection &bull; Discreet Gift Packaging Included</div>
+    <h1>Deep Red. Candlelight. <span>Beautiful Pieces.</span></h1>
     <p>
-      Elegant lingerie, bodysuits, teddies, robes and tasteful men&apos;s pieces, carefully chosen for a beautiful bedroom.
+      Sensual, elegant lingerie, bodysuits, teddies, robes and tasteful men&apos;s pieces in deep reds and candlelight gold — carefully chosen for a beautiful Christmas bedroom.
       Plain, discreet shipping straight to your door.
     </p>
     <div class="cta-row">
@@ -114,7 +117,7 @@
   </main>
 
   <footer>
-    <p><strong style="color:#1c1512;letter-spacing:.1em;">OUTLAW UNDERWEAR</strong> &bull; outlawunderwear.store</p>
+    <p><strong style="color:#f7e8c9;letter-spacing:.1em;">OUTLAW UNDERWEAR</strong> &bull; outlawunderwear.store</p>
     <p>100% Discreet Billing &amp; Plain Unmarked Packaging on Every Order.</p>
   </footer>
 
@@ -122,12 +125,12 @@
     <div class="drawer">
       <div>
         <div class="drawer-head">
-          <h3 style="color:#8a4b57;">Your Discreet Gift Bag</h3>
+          <h3 style="color:#7a1020;">Your Discreet Gift Bag</h3>
           <button type="button" class="close-x" onclick="toggleBag(false)">&times;</button>
         </div>
         <div id="bag-items"></div>
       </div>
-      <div id="bag-footer" style="display:none;border-top:1px solid #ecdcc9;padding-top:16px;">
+      <div id="bag-footer" style="display:none;border-top:1px solid #e6cfae;padding-top:16px;">
         <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:12px;">
           <span>Total</span>
           <span style="color:#a87c2a;" id="bag-total">$0</span>
@@ -143,10 +146,10 @@
   <div class="modal-backdrop" id="helper-backdrop" onclick="if(event.target===this)closeHelper()">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 style="color:#8a4b57;">Gift Size Helper</h3>
+        <h3 style="color:#7a1020;">Gift Size Helper</h3>
         <button type="button" class="close-x" onclick="closeHelper()">&times;</button>
       </div>
-      <p style="font-size:0.9rem;color:#5c4a42;">
+      <p style="font-size:0.9rem;color:#5c2a30;">
         Buying a gift and not sure what tag size to pick? Pick the closest everyday fit:
       </p>
       <div class="helper-grid">
@@ -261,7 +264,7 @@
       const footerEl = document.getElementById('bag-footer');
       document.getElementById('checkout-notice').style.display = 'none';
       if (bag.length === 0) {
-        itemsEl.innerHTML = '<p style="color:#8a6a63;font-size:0.9rem;font-style:italic;">Your gift bag is empty. Pick a piece to start.</p>';
+        itemsEl.innerHTML = '<p style="color:#7a4a4a;font-size:0.9rem;font-style:italic;">Your gift bag is empty. Pick a piece to start.</p>';
         footerEl.style.display = 'none';
       } else {
         itemsEl.innerHTML = bag.map(function (item, i) {
@@ -331,5 +334,5 @@
       document.getElementById('count-line').textContent = 'Could not load the catalog. Please refresh the page.';
     });
   </script>
-<div id="age-gate" style="position:fixed;inset:0;z-index:10000;background:rgba(43,33,29,.94);color:#faf3ec;display:flex;align-items:center;justify-content:center;font-family:system-ui"><div style="text-align:center;padding:24px"><h2 style="color:#faf3ec">18+ Only</h2><p>Please confirm you are 18 or older.</p><button onclick="window.ageGatePassed=true;document.getElementById('age-gate').remove()" style="padding:12px 24px;border-radius:999px;font-weight:700;background:#c9a227;color:#1c1512;border:none;cursor:pointer">I am 18+</button></div></div><script>window.AI_CHAT_STORE='outlaw'</script><script src="/chat-widget.js" defer></script></body>
+<div id="age-gate" style="position:fixed;inset:0;z-index:10000;background:rgba(46,5,13,.97);color:#fbf1e4;display:flex;align-items:center;justify-content:center;font-family:system-ui"><div style="text-align:center;padding:24px"><h2 style="color:#f7e8c9">18+ Only</h2><p>Please confirm you are 18 or older.</p><button onclick="window.ageGatePassed=true;document.getElementById('age-gate').remove()" style="padding:12px 24px;border-radius:999px;font-weight:700;background:linear-gradient(135deg,#e9c46a,#c9a227);color:#2e050d;border:none;cursor:pointer">I am 18+</button></div></div><script>window.AI_CHAT_STORE='outlaw'</script><script src="/chat-widget.js" defer></script></body>
 </html>
