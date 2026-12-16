@@ -83,7 +83,7 @@
       <div class="tagline">Women’s and Men’s Intimate Apparel</div>
     </div>
     <nav>
-      <a href="#shop" class="active">Shop All</a><a href="#sizing">Sizing Chart</a>
+      <a href="#shop" class="active">See All</a><a href="#sizing">Sizing Chart</a>
       <button type="button" class="size-link" style="background:none;border:none;color:#ff8296;text-decoration:underline;cursor:pointer;font-size:0.9rem;font-weight:600;" onclick="openHelper()">Sizing Chart</button>
     </nav>
     <button type="button" class="bag-btn" onclick="toggleBag(true)">
@@ -93,7 +93,7 @@
 
   <section class="hero" aria-label="Outlaw Underwear bedroom">
     <div class="cta-row">
-      <a href="#shop" class="btn-red">Shop All <span id="hero-count"></span></a>
+      <a href="#shop" class="btn-red">Full Catalog</a>
       <button type="button" class="btn-dark" onclick="openHelper()">Sizing Chart</button><a href="#sizing" class="btn-dark" style="text-decoration:none">Sizing Chart</a>
     </div>
   </section>
@@ -117,7 +117,7 @@
     <div class="count-line" id="count-line">Loading…</div>
     <div class="grid" id="product-grid"></div>
     <div class="load-more-wrap">
-      <button type="button" class="btn-dark" id="load-more" onclick="loadMore()">Show more</button>
+      <button type="button" class="btn-dark" id="load-more" onclick="loadMore()">See All</button>
     </div>
   </main>
 
@@ -187,7 +187,7 @@
       {name:'Panties & Boyshorts', sign:'PANTIES', copy:'Panties and boyshorts laid out on the bed in soft bedroom light.'},
       {name:'Robes & Sets', sign:'ROBES', copy:'Robes and matching sets laid across the bed for a beautiful gift.'},
       {name:'Teddies & Dresses', sign:'TEDDIES', copy:'Teddies and dresses laid out on the bed, tasteful and covered.'},
-      {name:"Men's Underwear", sign:"MEN'S", copy:"Men's underwear laid out on the bed, comfortable everyday pieces."},
+      {name:"Men's Underwear", sign:"MEN'S", copy:""},
       {name:'Hosiery & Socks', sign:'HOSIERY', copy:'Hosiery and socks laid out on the bed to finish the look.'},
       {name:'Accessories', sign:'EXTRAS', copy:'Finishing touches laid out on the bed.'}
     ];
@@ -264,9 +264,9 @@
         html+='<section class="bedroom-section" id="section-'+esc(sec.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase())+'"><div><h3>'+esc(sec.name)+'</h3><p>'+esc(sec.copy)+'</p><p>'+items.length+' pieces</p></div>'+(rep?'<img loading="lazy" src="'+esc(rep.img)+'" alt="'+esc(sec.name)+' laid out on the bed">':'')+'</section>';
         html+=items.map(cardHtml).join('');
       });
-      grid.innerHTML=html || '<p>No pieces match that search.</p>';
+      grid.innerHTML=html || '<p>No products match your search.</p>';
       shown=filtered.length;
-      document.getElementById('count-line').textContent='Showing '+filtered.length+' of '+catalog.length+' pieces'+(activeSection?' in '+activeSection:' across all bedroom sections');
+      document.getElementById('count-line').textContent=activeSection||'Full Catalog';
       document.getElementById('load-more').style.display='none';
     }
 
@@ -353,7 +353,7 @@
 
     fetch('products.json').then(function (r) { return r.json(); }).then(function (data) {
       catalog = Array.isArray(data) ? data : data.products || [];
-      document.getElementById('hero-count').textContent = '(' + catalog.length.toLocaleString() + ' pieces)';
+      
       const cats = {};
       catalog.forEach(function (p) { cats[p.cat] = (cats[p.cat] || 0) + 1; });
       const sel = document.getElementById('cat-filter');
