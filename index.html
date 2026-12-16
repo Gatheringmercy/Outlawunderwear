@@ -92,15 +92,15 @@
 
   <section class="hero" aria-label="Outlaw Underwear bedroom">
     <div class="cta-row">
-      <a href="#christmas-gifts" class="btn-red">Christmas Gift Selection</a><a href="#shop" class="btn-dark" style="text-decoration:none">Full Catalog</a>
+      <a href="#christmas-gifts" class="btn-red">Christmas Delivery Collection</a><a href="#shop" class="btn-dark" style="text-decoration:none">Full Catalog</a>
     </div>
   </section>
 
   <main id="shop">
-    <section id="christmas-gifts" aria-label="Christmas Gift Selection">
+    <section id="christmas-gifts" aria-label="Christmas Delivery Collection">
       <div class="section-head">
-        <h2>Christmas Gift Selection</h2>
-        <p>Women’s robes from England and selected gift pieces. Prices are shown on each item; a higher comparison price appears only where the current price is below the supplier MSRP.</p>
+        <h2>Christmas Delivery Collection</h2>
+        <p>Order now for Christmas. This collection contains United States supplier items only. Orders generally leave the warehouse within two business days and are shipped in plain packaging. Delivery by Christmas is not guaranteed. Items from England are not included in this collection because international delivery and customs times vary.</p>
       </div>
       <div class="grid" id="featured-grid" style="margin-bottom:42px"></div>
     </section>
@@ -368,10 +368,14 @@
       }).join('');
       const counts={}; catalog.forEach(p=>{const sec=sectionOf(p);counts[sec]=(counts[sec]||0)+1;});
       document.getElementById('section-nav').innerHTML='<button type="button" class="active" data-section="" onclick="setSection(\'\')">See All</button>'+SECTIONS.filter(sec=>counts[sec.name]).map(sec=>'<button type="button" data-section="'+esc(sec.name)+'" onclick="setSection(this.dataset.section)">'+esc(sec.name)+'</button>').join('');
-      const giftSkus=['UK-IRALLELODIEDGOWNCLARET-G','UK-IRALLSHELBYDGOWNDUSTYROSE-G','UK-IRALLNIKITADGOWNJADE-G','UK-IRALLMALLORYDGOWNCHAMP-G','UK-IRALLEMERALDDGOWNGREEN-GG','UK-IRALLJUNIPERBURGUNDYDGOW-GG','UK-IRALLARIADGOWNNAVYBLUE-G','UK-IRALLCLEOPATRADGOWNBLACK-G'];
-      const featured=catalog.filter(p=>p.featured).sort((a,b)=>giftSkus.indexOf(a.sku)-giftSkus.indexOf(b.sku));
-      const belowMsrp=catalog.filter(p=>!p.featured && p.msrp && p.msrp>p.price && ['Robes & Sets','Teddies & Dresses','Panties & Boyshorts'].includes(sectionOf(p))).slice(0,4);
-      document.getElementById('featured-grid').innerHTML=featured.concat(belowMsrp).map(cardHtml).join('');
+      const giftOrder=['Robes & Sets','Teddies & Dresses','Bras & Bustiers','Panties & Boyshorts',"Men's Underwear",'Hosiery & Socks','Accessories'];
+      const christmasDelivery=catalog.filter(p=>p.vendor==='Nalpac' && !p.uk).slice().sort((a,b)=>{
+        const bySection=giftOrder.indexOf(sectionOf(a))-giftOrder.indexOf(sectionOf(b));
+        if(bySection)return bySection;
+        const aBelow=(a.msrp&&a.msrp>a.price)?0:1, bBelow=(b.msrp&&b.msrp>b.price)?0:1;
+        return aBelow-bBelow || Number(a.price)-Number(b.price);
+      }).slice(0,12);
+      document.getElementById('featured-grid').innerHTML=christmasDelivery.map(cardHtml).join('');
       applyFilters();
       updateBag();
     }).catch(function () {
