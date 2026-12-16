@@ -2,6 +2,52 @@ const SYSTEM = {
   camellia: "You are the customer service assistant for The Crystal Camellia, a fine jewelry store selling real 10K/14K gold, sterling silver, and gemstones. Answer politely and briefly about products, sizing, shipping, returns, and gift ideas. Never invent order statuses or tracking numbers. For order-specific questions, tell the customer to email support with their order number.",
   outlaw: "You are the customer service assistant for Outlaw Underwear, a tasteful, high-end 18+ lingerie boutique with discreet packaging. Keep replies classy, respectful, non-explicit. Sizing chart: Men waist S 28-30, M 31-33, L 34-36, XL 38-40, XXL 42-44 inches. Women US S 2-4, M 6-8, L 10-12, XL 14-16, XXL 18-20. Brands vary; between sizes choose larger. Shipping facts: United States supplier items generally leave the warehouse within two business days. England items are generally dispatched within two to three working days; international delivery and customs times vary. Plain packaging. The Christmas Delivery Collection contains United States supplier items only; encourage customers to order now for Christmas, but never promise delivery by a specific date, including Christmas, and do not offer expedited shipping. England items are excluded from that collection, take longer because international delivery and customs times vary, and carry no Christmas delivery promise. Never invent order statuses or tracking numbers. For order-specific questions, tell the customer to email support@outlawunderwear.com with their order number."
 };
+
+// --- Product catalog knowledge (added 2026-12-16) ---
+// Fetches this store's live products.json, finds the items relevant to the
+// customer's question, and gives Gemini those exact names/prices so it can
+// answer about real products instead of guessing. Cost/supplier fields are
+// never included.
+let _catalogCache = { at: 0, items: null };
+async function loadCatalog(req) {
+  if (_catalogCache.items && Date.now() - _catalogCache.at < 10 * 60 * 1000) return _catalogCache.items;
+  try {
+    const host = req.headers.host;
+    const r = await fetch(`https://${host}/products.json`);
+    if (!r.ok) return _catalogCache.items || [];
+    const data = await r.json();
+    const items = Array.isArray(data) ? data : (data.products || []);
+    _catalogCache = { at: Date.now(), items };
+    return items;
+  } catch { return _catalogCache.items || []; }
+}
+const STOP = new Set('the a an and or for with under over what do you have any is are in of to me i want looking gift gifts christmas price cost much show find get please your our this that it on at by from'.split(' '));
+function catalogContext(items, query) {
+  if (!items.length) return '';
+  const prices = items.map(p => parseFloat(p.price)).filter(n => !isNaN(n));
+  const cats = {};
+  for (const p of items) { const c = p.cat || p.dept || 'Other'; cats[c] = (cats[c] || 0) + 1; }
+  const catList = Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} (${n})`).join(', ');
+  let summary = `\n\nPRODUCT CATALOG: This store currently lists ${items.length} products, priced $${Math.min(...prices).toFixed(2)} to $${Math.max(...prices).toFixed(2)}. Categories: ${catList}.`;
+  const under = query.match(/under\s*\$?(\d+(?:\.\d+)?)/i) || query.match(/less than\s*\$?(\d+(?:\.\d+)?)/i) || query.match(/\$(\d+(?:\.\d+)?)\s*(?:budget|max|or less)/i);
+  const maxPrice = under ? parseFloat(under[1]) : null;
+  const tokens = [...new Set(query.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(t => t.length > 2 && !STOP.has(t)))];
+  const scored = items.map(p => {
+    const hay = `${p.name || ''} ${p.cat || ''} ${p.dept || ''} ${p.metal || ''} ${p.sizes || ''}`.toLowerCase();
+    let s = 0;
+    for (const t of tokens) { if (hay.includes(t)) s += (p.name || '').toLowerCase().includes(t) ? 2 : 1; }
+    return { p, s };
+  }).filter(x => x.s > 0 && (maxPrice === null || parseFloat(x.p.price) <= maxPrice))
+    .sort((a, b) => b.s - a.s || parseFloat(a.p.price) - parseFloat(b.p.price)).slice(0, 12);
+  if (scored.length) {
+    summary += `\nProducts from the catalog matching this customer (exact names and prices; recommend only from this list, never invent products or prices):\n` +
+      scored.map(({ p }) => `- ${p.name} — $${parseFloat(p.price).toFixed(2)}${p.cat ? ` (${p.cat})` : ''}${p.metal ? `, ${p.metal}` : ''}${p.sizes ? `, sizes ${p.sizes}` : ''}${p.uk === true || p.uk === 'True' ? ', ships from England, allow extra delivery time' : ''}`).join('\n');
+  } else if (tokens.length) {
+    summary += `\nNo catalog product matched this question exactly. Do not invent a product; suggest the closest category above and invite the customer to browse the store or ask about a category.`;
+  }
+  return summary;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(400).json({ error: 'POST only' });
   const { message, store, history = [] } = req.body || {};
@@ -11,7 +57,7 @@ export default async function handler(req, res) {
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM[store] }] }, contents })
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM[store] + catalogContext(await loadCatalog(req), String(message) + ' ' + history.slice(-2).map(h => h.text || h.content || '').join(' ')) }] }, contents })
     });
     const data = await r.json();
     if (!r.ok) return res.status(500).json({ error: data?.error?.message || 'Gemini error' });
