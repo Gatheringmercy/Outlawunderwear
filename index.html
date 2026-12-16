@@ -83,7 +83,7 @@
       <div class="tagline">Women’s and Men’s Intimate Apparel</div>
     </div>
     <nav>
-      <a href="#christmas-gifts" class="active">Christmas Gifts</a><a href="#shop">See All</a><a href="#sizing">Sizing Chart</a>
+      <a href="#christmas-gifts" class="active">European Collection</a><a href="#shop">See All</a><a href="#sizing">Sizing Chart</a>
     </nav>
     <button type="button" class="bag-btn" onclick="toggleBag(true)">
       Gift Bag (<span id="bag-count">0</span>)
@@ -92,15 +92,15 @@
 
   <section class="hero" aria-label="Outlaw Underwear bedroom">
     <div class="cta-row">
-      <a href="#christmas-gifts" class="btn-red">Christmas Delivery Collection</a><a href="#shop" class="btn-dark" style="text-decoration:none">Full Catalog</a>
+      <a href="#christmas-gifts" class="btn-red">European Collection</a><a href="#shop" class="btn-dark" style="text-decoration:none">Full Catalog</a>
     </div>
   </section>
 
   <main id="shop">
-    <section id="christmas-gifts" aria-label="Christmas Delivery Collection">
+    <section id="christmas-gifts" aria-label="European Collection">
       <div class="section-head">
-        <h2>Christmas Delivery Collection</h2>
-        <p>Order now for Christmas. This collection contains United States supplier items only. Orders generally leave the warehouse within two business days and are shipped in plain packaging. Delivery by Christmas is not guaranteed. Items from England are not included in this collection because international delivery and customs times vary.</p>
+        <h2>Pretty from England</h2>
+        <p>Our prettiest robes, long gowns and nightdresses from our England supplier, chosen first for how they look. They ship from England in plain packaging; international delivery and customs times vary, so delivery by Christmas is not promised.</p>
       </div>
       <div class="grid" id="featured-grid" style="margin-bottom:42px"></div>
     </section>
@@ -115,7 +115,7 @@
       <select id="vendor-filter" onchange="applyFilters()">
         <option value="">All suppliers</option>
         <option value="Nalpac">Christmas Delivery Selection — United States</option>
-        <option value="Alterego (UK)">England — Longer International Delivery</option>
+        <option value="Alterego (UK)">Pretty from England</option>
       </select>
     </div>
     <div class="count-line" id="count-line">Loading…</div>
@@ -188,10 +188,10 @@
     let bag = [];
     let activeSection = '';
     const SECTIONS = [
+      {name:'Robes & Sets', sign:'ROBES', copy:'Pretty robes and matching sets from England, laid across the bed for a beautiful gift.'},
+      {name:'Teddies & Dresses', sign:'TEDDIES', copy:'Nightdresses and dresses from England, tasteful and covered.'},
       {name:'Bras & Bustiers', sign:'BRAS', copy:'Bras and bustiers laid out on the bed, ready to choose.'},
       {name:'Panties & Boyshorts', sign:'PANTIES', copy:'Panties and boyshorts laid out on the bed in soft bedroom light.'},
-      {name:'Robes & Sets', sign:'ROBES', copy:'Robes and matching sets laid across the bed for a beautiful gift.'},
-      {name:'Teddies & Dresses', sign:'TEDDIES', copy:'Teddies and dresses laid out on the bed, tasteful and covered.'},
       {name:"Men's Underwear", sign:"MEN'S", copy:""},
       {name:'Hosiery & Socks', sign:'HOSIERY', copy:'Hosiery and socks laid out on the bed to finish the look.'},
       {name:'Accessories', sign:'EXTRAS', copy:'Finishing touches laid out on the bed.'}
@@ -247,7 +247,7 @@
       const img = p.img
         ? '<img class="prod-img" loading="lazy" src="' + esc(p.img) + '" alt="' + esc(p.name) + '" onerror="this.outerHTML=\'<div class=&quot;no-img&quot;>' + esc(p.name) + '</div>\';" />'
         : '<div class="no-img">' + esc(p.name) + '</div>';
-      const ukBadge = p.uk ? '<span class="tag uk">England — Longer International Delivery</span>' : '<span class="tag">Christmas Delivery Selection — Order Now</span>';
+      const ukBadge = p.uk ? '<span class="tag uk">From England</span>' : '<span class="tag">Christmas Delivery Selection — Order Now</span>';
       const ukNote = p.uk ? '<p class="uk-note">Ships from England. International delivery and customs times vary. No Christmas delivery promise.</p>' : '<p class="uk-note">United States supplier. Order now for Christmas; delivery by Christmas is not guaranteed.</p>';
       return '<div class="card">'
         + '<div><div class="card-top">' + ukBadge
@@ -359,6 +359,8 @@
 
     fetch('products.json').then(function (r) { return r.json(); }).then(function (data) {
       catalog = Array.isArray(data) ? data : data.products || [];
+      const prettyRank=function(p){const n=(p.name||'').toLowerCase(); if(/dressing gown|long robe|long gown|nightdress|maxi shirt/.test(n))return 0; if(p.cat==='Robes & Sets'||p.cat==='Teddies & Dresses')return 1; return 2;};
+      catalog.sort(function(a,b){return (a.uk?0:1)-(b.uk?0:1) || prettyRank(a)-prettyRank(b) || Number(b.price)-Number(a.price);});
       
       const cats = {};
       catalog.forEach(function (p) { cats[p.cat] = (cats[p.cat] || 0) + 1; });
@@ -368,14 +370,15 @@
       }).join('');
       const counts={}; catalog.forEach(p=>{const sec=sectionOf(p);counts[sec]=(counts[sec]||0)+1;});
       document.getElementById('section-nav').innerHTML='<button type="button" class="active" data-section="" onclick="setSection(\'\')">See All</button>'+SECTIONS.filter(sec=>counts[sec.name]).map(sec=>'<button type="button" data-section="'+esc(sec.name)+'" onclick="setSection(this.dataset.section)">'+esc(sec.name)+'</button>').join('');
-      const giftOrder=['Robes & Sets','Teddies & Dresses','Bras & Bustiers','Panties & Boyshorts',"Men's Underwear",'Hosiery & Socks','Accessories'];
-      const christmasDelivery=catalog.filter(p=>p.vendor==='Nalpac' && !p.uk).slice().sort((a,b)=>{
-        const bySection=giftOrder.indexOf(sectionOf(a))-giftOrder.indexOf(sectionOf(b));
-        if(bySection)return bySection;
-        const aBelow=(a.msrp&&a.msrp>a.price)?0:1, bBelow=(b.msrp&&b.msrp>b.price)?0:1;
-        return aBelow-bBelow || Number(a.price)-Number(b.price);
-      }).slice(0,12);
-      document.getElementById('featured-grid').innerHTML=christmasDelivery.map(cardHtml).join('');
+      const europeFront=catalog.filter(function(p){
+        if(!p.uk || p.vendor!=='Alterego (UK)' || Number(p.price)<49.99) return false;
+        const n=(p.name||'').toLowerCase();
+        if(/erotic|babydoll|peignoir|chemise|bridal| set\b/.test(n)) return false;
+        return /dressing gown|long robe|long gown|nightdress|maxi shirt/.test(n);
+      }).slice().sort(function(a,b){
+        return (b.featured?1:0)-(a.featured?1:0) || Number(b.price)-Number(a.price);
+      }).slice(0,24);
+      document.getElementById('featured-grid').innerHTML=europeFront.map(cardHtml).join('');
       applyFilters();
       updateBag();
     }).catch(function () {
