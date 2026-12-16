@@ -30,6 +30,14 @@
     .toolbar input,.toolbar select{background:#f5f2ee;color:#111;border:1px solid #8f0f22;border-radius:999px;padding:11px 16px;font-family:inherit;font-size:.95rem}
     .toolbar input:focus,.toolbar select:focus{outline:2px solid #d21f3c;outline-offset:1px}
     .toolbar input{flex:1 1 220px}
+    .section-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 28px}
+    .section-nav button{background:#111;color:#fff;border:1px solid #8f0f22;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:700;cursor:pointer}
+    .section-nav button.active,.section-nav button:hover{background:linear-gradient(135deg,#c01630,#6d0b1b)}
+    .bedroom-section{grid-column:1/-1;min-height:260px;border-radius:20px;overflow:hidden;border:1px solid #8f0f22;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(92,10,22,.55)),url('hero-bedroom.jpg') center 42%/cover;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px;margin-top:18px}
+    .bedroom-section h3{color:#fff;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:8px}
+    .bedroom-section p{color:#f5f2ee;max-width:560px;font-style:italic}
+    .bedroom-section img{width:min(260px,38vw);height:220px;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.65);transform:rotate(-2deg)}
+    @media(max-width:700px){.bedroom-section{flex-direction:column;text-align:center;padding:26px}.bedroom-section img{width:min(280px,82vw)}}
     .count-line{color:#cfc8c1;font-size:.9rem;font-style:italic;margin-bottom:26px}
     .section-head{text-align:center;margin-bottom:28px}
     h2{font-size:2rem;font-weight:600;letter-spacing:.06em;color:#fff}
@@ -94,6 +102,7 @@
       <h2>The Collection</h2>
       <p>Lingerie, bodysuits, teddies, robes and men&apos;s pieces — tasteful, elegant, carefully chosen.</p>
     </div>
+    <div class="section-nav" id="section-nav" aria-label="Shop by section"></div>
     <div class="toolbar">
       <input type="search" id="search" placeholder="Search styles, brands, colors…" oninput="applyFilters()" />
       <select id="cat-filter" onchange="applyFilters()"></select>
@@ -170,6 +179,28 @@
     let filtered = [];
     let shown = 0;
     let bag = [];
+    let activeSection = '';
+    const SECTIONS = [
+      {name:'Bras & Bustiers', copy:'Bras and bustiers laid out on the bed, ready to choose.'},
+      {name:'Panties & Boyshorts', copy:'Panties and boyshorts laid out on the bed in soft bedroom light.'},
+      {name:'Robes & Sets', copy:'Robes and matching sets laid across the bed for a beautiful gift.'},
+      {name:'Teddies & Dresses', copy:'Teddies and dresses laid out on the bed, tasteful and covered.'},
+      {name:"Men's Underwear", copy:"Men's underwear laid out on the bed, comfortable everyday pieces."},
+      {name:'Hosiery & Socks', copy:'Hosiery and socks laid out on the bed to finish the look.'},
+      {name:'Accessories', copy:'Finishing touches laid out on the bed.'}
+    ];
+    function sectionOf(p){
+      const n=(p.name||'').toLowerCase();
+      if(n.includes('feet chain')) return 'Accessories';
+      if(n.includes('socks')||n.includes('thigh-high')||n.includes('stockings')) return 'Hosiery & Socks';
+      if(n.includes('male power')||n.includes('prowler')) return "Men's Underwear";
+      if(n.includes('robe')||n.includes('pant set')) return 'Robes & Sets';
+      if(n.includes('teddy')||n.includes('dress')) return 'Teddies & Dresses';
+      if(['bralette','bustier','corset','balconette','halter top'].some(x=>n.includes(x))) return 'Bras & Bustiers';
+      if(['boy short','boyshort','hipster'].some(x=>n.includes(x))) return 'Panties & Boyshorts';
+      return 'Accessories';
+    }
+    function setSection(name){activeSection=name;document.querySelectorAll('#section-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===name));applyFilters();document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
 
     function esc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -189,6 +220,7 @@
     function applyFilters() {
       const f = currentFilters();
       filtered = catalog.filter(function (p) {
+        if (activeSection && sectionOf(p) !== activeSection) return false;
         if (f.cat && p.cat !== f.cat) return false;
         if (f.vendor && p.vendor !== f.vendor) return false;
         if (f.q) {
@@ -207,14 +239,14 @@
       const img = p.img
         ? '<img class="prod-img" loading="lazy" src="' + esc(p.img) + '" alt="' + esc(p.name) + '" onerror="this.outerHTML=\'<div class=&quot;no-img&quot;>' + esc(p.name) + '</div>\';" />'
         : '<div class="no-img">' + esc(p.name) + '</div>';
-      const ukBadge = p.uk ? '<span class="tag uk">UK — Ships from England</span>' : '<span class="tag">' + esc(p.cat) + '</span>';
+      const ukBadge = p.uk ? '<span class="tag uk">UK — Ships from England</span>' : '<span class="tag">' + esc(sectionOf(p)) + '</span>';
       const ukNote = p.uk && p.uk_note ? '<p class="uk-note">' + esc(p.uk_note) + '</p>' : '';
       return '<div class="card">'
         + '<div><div class="card-top">' + ukBadge
         + '<span><span class="price">' + money(p.price) + '</span>' + msrp + '</span></div>'
         + img
         + '<h3>' + esc(p.name) + '</h3>'
-        + '<p class="desc">' + esc(p.cat) + ' &bull; ' + esc(p.vendor) + '</p>'
+        + '<p class="desc">' + esc(sectionOf(p)) + ' &bull; ' + esc(p.vendor) + '</p>'
         + ukNote + '</div>'
         + '<div><button type="button" class="add-btn" onclick="addToBag(\'' + esc(p.sku) + '\')">Add to Gift Bag — ' + money(p.price) + '</button></div>'
         + '</div>';
@@ -222,14 +254,18 @@
 
     function renderGrid(reset) {
       const grid = document.getElementById('product-grid');
-      if (reset) grid.innerHTML = '';
-      const next = filtered.slice(shown, shown + PAGE_SIZE);
-      grid.insertAdjacentHTML('beforeend', next.map(cardHtml).join(''));
-      shown += next.length;
-      document.getElementById('count-line').textContent =
-        'Showing ' + shown + ' of ' + filtered.length + ' pieces'
-        + (filtered.length !== catalog.length ? ' (filtered from ' + catalog.length + ' total)' : '');
-      document.getElementById('load-more').style.display = shown < filtered.length ? '' : 'none';
+      let html='';
+      SECTIONS.forEach(function(sec){
+        const items=filtered.filter(p=>sectionOf(p)===sec.name);
+        if(!items.length)return;
+        const rep=items.find(p=>p.img);
+        html+='<section class="bedroom-section" id="section-'+esc(sec.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase())+'"><div><h3>'+esc(sec.name)+'</h3><p>'+esc(sec.copy)+'</p><p>'+items.length+' pieces</p></div>'+(rep?'<img loading="lazy" src="'+esc(rep.img)+'" alt="'+esc(sec.name)+' laid out on the bed">':'')+'</section>';
+        html+=items.map(cardHtml).join('');
+      });
+      grid.innerHTML=html || '<p>No pieces match that search.</p>';
+      shown=filtered.length;
+      document.getElementById('count-line').textContent='Showing '+filtered.length+' of '+catalog.length+' pieces'+(activeSection?' in '+activeSection:' across all bedroom sections');
+      document.getElementById('load-more').style.display='none';
     }
 
     function loadMore() { renderGrid(false); }
@@ -322,6 +358,8 @@
       sel.innerHTML = '<option value="">All categories</option>' + Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }).map(function (c) {
         return '<option value="' + esc(c) + '">' + esc(c) + ' (' + cats[c] + ')</option>';
       }).join('');
+      const counts={}; catalog.forEach(p=>{const sec=sectionOf(p);counts[sec]=(counts[sec]||0)+1;});
+      document.getElementById('section-nav').innerHTML='<button type="button" class="active" data-section="" onclick="setSection(\'\')">All Sections ('+catalog.length+')</button>'+SECTIONS.filter(sec=>counts[sec.name]).map(sec=>'<button type="button" data-section="'+esc(sec.name)+'" onclick="setSection(this.dataset.section)">'+esc(sec.name)+' ('+counts[sec.name]+')</button>').join('');
       applyFilters();
       updateBag();
     }).catch(function () {
