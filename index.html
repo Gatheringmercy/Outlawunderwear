@@ -367,7 +367,7 @@
         return '<option value="' + esc(c) + '">' + esc(c) + ' (' + cats[c] + ')</option>';
       }).join('');
       const counts={}; catalog.forEach(p=>{const sec=sectionOf(p);counts[sec]=(counts[sec]||0)+1;});
-      document.getElementById('section-nav').innerHTML='<button type="button" class="active" data-section="" onclick="setSection(\'\')">See All</button>'+SECTIONS.filter(sec=>counts[sec.name]).map(sec=>'<button type="button" data-section="'+esc(sec.name)+'" onclick="setSection(this.dataset.section)">'+esc(sec.name)</button>').join('');
+      document.getElementById('section-nav').innerHTML='<button type="button" class="active" data-section="" onclick="setSection(\'\')">See All</button>'+SECTIONS.filter(sec=>counts[sec.name]).map(sec=>'<button type="button" data-section="'+esc(sec.name)+'" onclick="setSection(this.dataset.section)">'+esc(sec.name)+'</button>').join('');
       const giftSkus=['UK-IRALLELODIEDGOWNCLARET-G','UK-IRALLSHELBYDGOWNDUSTYROSE-G','UK-IRALLNIKITADGOWNJADE-G','UK-IRALLMALLORYDGOWNCHAMP-G','UK-IRALLEMERALDDGOWNGREEN-GG','UK-IRALLJUNIPERBURGUNDYDGOW-GG','UK-IRALLARIADGOWNNAVYBLUE-G','UK-IRALLCLEOPATRADGOWNBLACK-G'];
       const featured=catalog.filter(p=>p.featured).sort((a,b)=>giftSkus.indexOf(a.sku)-giftSkus.indexOf(b.sku));
       const belowMsrp=catalog.filter(p=>!p.featured && p.msrp && p.msrp>p.price && ['Robes & Sets','Teddies & Dresses','Panties & Boyshorts'].includes(sectionOf(p))).slice(0,4);
