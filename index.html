@@ -261,7 +261,7 @@
         const items=filtered.filter(p=>sectionOf(p)===sec.name);
         if(!items.length)return;
         const rep=items.find(p=>p.img);
-        html+='<section class="bedroom-section" id="section-'+esc(sec.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase())+'"><div><h3>'+esc(sec.name)+'</h3><p>'+esc(sec.copy)+'</p><p>'+items.length+' pieces</p></div>'+(rep?'<img loading="lazy" src="'+esc(rep.img)+'" alt="'+esc(sec.name)+' laid out on the bed">':'')+'</section>';
+        html+='<section class="bedroom-section" id="section-'+esc(sec.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase())+'"><div><h3>'+esc(sec.name)+'</h3><p>'+esc(sec.copy)+'</p></div>'+(rep?'<img loading="lazy" src="'+esc(rep.img)+'" alt="'+esc(sec.name)+' laid out on the bed">':'')+'</section>';
         html+=items.map(cardHtml).join('');
       });
       grid.innerHTML=html || '<p>No products match your search.</p>';
