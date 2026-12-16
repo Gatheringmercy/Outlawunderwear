@@ -13,9 +13,9 @@
     #ai-input{flex:1;padding:10px;border-radius:10px;border:1px solid #999999;background:#fff;color:#171717}
     #ai-send{background:linear-gradient(135deg,#c01630,#8f0f22);color:#ffffff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}`;
   document.head.appendChild(css);
-  const btn = document.createElement('button'); btn.id = 'ai-btn'; btn.textContent = 'Ask Our AI';
+  const btn = document.createElement('button'); btn.id = 'ai-btn'; btn.textContent = 'Need Help Choosing?';
   const box = document.createElement('div'); box.id = 'ai-box';
-  box.innerHTML = `<div id="ai-head"><span>Ask Our AI</span><button id="ai-close" aria-label="Close">×</button></div><div id="ai-msgs"></div><form id="ai-form"><input id="ai-input" placeholder="Ask about sizing, shipping, gifts..." autocomplete="off"><button id="ai-send">Send</button></form>`;
+  box.innerHTML = `<div id="ai-head"><span>Need Help Choosing?</span><button id="ai-close" aria-label="Close">×</button></div><div id="ai-msgs"></div><form id="ai-form"><input id="ai-input" placeholder="Ask about sizing, shipping, gifts..." autocomplete="off"><button id="ai-send">Send</button></form>`;
   document.body.append(btn, box);
   const msgs = box.querySelector('#ai-msgs'), input = box.querySelector('#ai-input');
   function add(text, who) { const d = document.createElement('div'); d.className = 'ai-msg ' + (who === 'user' ? 'ai-user' : 'ai-bot'); d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
