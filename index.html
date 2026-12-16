@@ -192,6 +192,7 @@
       {name:'Accessories', sign:'EXTRAS', copy:'Finishing touches laid out on the bed.'}
     ];
     function sectionOf(p){
+      if(SECTIONS.some(sec=>sec.name===p.cat)) return p.cat;
       const n=(p.name||'').toLowerCase();
       if(n.includes('feet chain')) return 'Accessories';
       if(n.includes('socks')||n.includes('thigh-high')||n.includes('stockings')) return 'Hosiery & Socks';
