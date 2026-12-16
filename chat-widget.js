@@ -3,15 +3,15 @@
   const history = [];
   const css = document.createElement('style');
   css.textContent = `
-    #ai-btn{position:fixed;right:16px;bottom:16px;z-index:9999;background:linear-gradient(135deg,#8f1d2c,#4a0e18);color:#f7e8c9;border:1px solid #c9a227;border-radius:999px;padding:12px 18px;font:600 15px system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-    #ai-box{position:fixed;right:16px;bottom:72px;z-index:9999;width:min(360px,calc(100vw - 32px));height:480px;max-height:calc(100vh - 100px);display:none;flex-direction:column;background:#fffaf2;color:#331016;border:1px solid #c9a227;border-radius:16px;overflow:hidden;font:15px system-ui}
-    #ai-head{padding:12px 14px;background:linear-gradient(180deg,#4a0e18,#380812);color:#f7e8c9;font-weight:700;display:flex;justify-content:space-between}
+    #ai-btn{position:fixed;right:16px;bottom:16px;z-index:9999;background:linear-gradient(135deg,#a41226,#111111);color:#ffffff;border:1px solid #8f0f22;border-radius:999px;padding:12px 18px;font:600 15px system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+    #ai-box{position:fixed;right:16px;bottom:72px;z-index:9999;width:min(360px,calc(100vw - 32px));height:480px;max-height:calc(100vh - 100px);display:none;flex-direction:column;background:#f5f2ee;color:#171717;border:1px solid #8f0f22;border-radius:16px;overflow:hidden;font:15px system-ui}
+    #ai-head{padding:12px 14px;background:linear-gradient(180deg,#111111,#050505);color:#ffffff;font-weight:700;display:flex;justify-content:space-between}
     #ai-msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
     .ai-msg{padding:9px 11px;border-radius:12px;max-width:88%;white-space:pre-wrap}
-    .ai-user{align-self:flex-end;background:#7a1020;color:#fbf1e4}.ai-bot{align-self:flex-start;background:#fbf1e4}
-    #ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e6cfae}
-    #ai-input{flex:1;padding:10px;border-radius:10px;border:1px solid #d9b98a;background:#fff;color:#331016}
-    #ai-send{background:linear-gradient(135deg,#e9c46a,#c9a227);color:#2e050d;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}`;
+    .ai-user{align-self:flex-end;background:#8f0f22;color:#ece8e2}.ai-bot{align-self:flex-start;background:#ece8e2}
+    #ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid #cccccc}
+    #ai-input{flex:1;padding:10px;border-radius:10px;border:1px solid #999999;background:#fff;color:#171717}
+    #ai-send{background:linear-gradient(135deg,#c01630,#8f0f22);color:#ffffff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}`;
   document.head.appendChild(css);
   const btn = document.createElement('button'); btn.id = 'ai-btn'; btn.textContent = 'Ask Our AI';
   const box = document.createElement('div'); box.id = 'ai-box';
