@@ -163,6 +163,7 @@
           <span>Total</span>
           <span style="color:#8f0f22;" id="bag-total">$0</span>
         </div>
+        <input id="promo-code" type="text" placeholder="Discount code (if you have one)" aria-label="Discount code" autocomplete="off" style="width:100%;box-sizing:border-box;padding:11px 13px;margin-bottom:12px;border:1px solid #cccccc;border-radius:10px;font:inherit;">
         <button type="button" class="btn-red" style="width:100%;" id="checkout-btn" onclick="checkoutCart()">
           Proceed to Checkout
         </button>
@@ -353,6 +354,8 @@
       btn.textContent = 'Opening checkout…';
       note.style.display = 'none';
       const payload = { items: bag.map(function (i) { return { sku: i.sku, qty: i.qty }; }) };
+      const pc = (document.getElementById('promo-code') || {}).value;
+      if (pc) payload.promo_code = pc;
       fetch('/api/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
