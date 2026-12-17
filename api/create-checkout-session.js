@@ -128,11 +128,11 @@ module.exports = async (req, res) => {
     return;
   }
 
-  // Referral discount approved by Mercy 2026-12-17: FAMILY15 = 15% off.
+  // Referral discount approved by Mercy 2026-12-17: FAMILY15 (son's referrals) / BRENDA15 (sister Brenda's referrals) = 15% off.
   // Validated on the server; prices still come from products.json.
   const promo = String(body.promo_code || "").trim().toUpperCase();
   if (promo) {
-    if (promo !== "FAMILY15") {
+    if (promo !== "FAMILY15" && promo !== "BRENDA15") {
       bad(res, 400, "That discount code was not recognized.");
       return;
     }
